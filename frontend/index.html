@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中州养老 - 关爱您的晚年生活</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>🏠</span>
+      <h1>中州养老</h1>
+    </div>
+    <nav>
+      <a href="index.html" class="active">首页</a>
+      <a href="services.html">服务项目</a>
+      <a href="health.html">健康资讯</a>
+      <a href="activities.html">活动中心</a>
+      <a href="team.html">护理团队</a>
+      <a href="about.html">关于我们</a>
+      <a href="contact.html">联系我们</a>
+    </nav>
+    <div class="auth-buttons" id="authButtons">
+      <button id="loginBtn">登录</button>
+      <button id="registerBtn">注册</button>
+    </div>
+    <div class="user-info" id="userInfo" style="display:none;">
+      <span id="welcomeText">欢迎，<span id="usernameDisplay"></span></span>
+      <button id="userCenterBtn">个人中心</button>
+      <button id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-carousel">
+        <div class="carousel-item active">
+          <div class="hero-content">
+            <h2>关爱老人，温暖相伴</h2>
+            <p>专业的养老服务，让您的晚年生活更加美好</p>
+            <button class="cta-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">了解更多</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-content">
+            <h2>专业团队，用心服务</h2>
+            <p>资深护理人员，为您提供全方位照护</p>
+            <button class="cta-btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">了解团队</button>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-content">
+            <h2>六大服务，品质保障</h2>
+            <p>居家护理、康复理疗、营养膳食等一站式服务</p>
+            <button class="cta-btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">查看服务</button>
+          </div>
+        </div>
+        <button class="carousel-prev" id="carouselPrev">‹</button>
+        <button class="carousel-next" id="carouselNext">›</button>
+        <div class="carousel-indicators">
+          <span class="indicator active"></span>
+          <span class="indicator"></span>
+          <span class="indicator"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services-section">
+      <h2>服务项目</h2>
+      <div class="categories">
+        <button class="category-btn active" data-category="all">全部</button>
+      </div>
+      <div class="services-grid">
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <a href="services.html" class="btn-primary">查看全部服务</a>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <h2>关于我们</h2>
+      <div class="about-content">
+        <p>中州养老成立于2010年，是一家专业的养老服务机构。我们致力于为老年人提供全方位的生活照料和健康管理服务。</p>
+        <p>我们的服务团队由专业护理人员、康复理疗师、营养师等组成，为每位老人提供个性化的服务方案。</p>
+        <div class="features">
+          <div class="feature-card">
+            <span>👩⚕️</span>
+            <h3>专业团队</h3>
+            <p>专业资质，经验丰富</p>
+          </div>
+          <div class="feature-card">
+            <span>❤️</span>
+            <h3>贴心服务</h3>
+            <p>用心呵护，温暖相伴</p>
+          </div>
+          <div class="feature-card">
+            <span>🏥</span>
+            <h3>医疗保障</h3>
+            <p>专业医疗，健康守护</p>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+          <a href="about.html" class="btn-secondary">了解更多</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="news-section">
+      <h2>新闻动态</h2>
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-image">📰</div>
+          <div class="news-content">
+            <h3>中州养老荣获"优秀养老机构"称号</h3>
+            <p>近日，中州养老在全市养老机构评选中脱颖而出，荣获"优秀养老机构"称号。</p>
+            <span class="news-date">2024-01-15</span>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-image">🏥</div>
+          <div class="news-content">
+            <h3>新引进康复理疗设备投入使用</h3>
+            <p>为提升服务质量，我们新引进了一批先进的康复理疗设备，现已正式投入使用。</p>
+            <span class="news-date">2024-01-10</span>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-image">🎁</div>
+          <div class="news-content">
+            <h3>春节慰问活动圆满结束</h3>
+            <p>春节期间，我们为入住老人举办了丰富多彩的慰问活动，共度佳节。</p>
+            <span class="news-date">2024-01-05</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section">
+      <h2>用户评价</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"服务非常周到，护理人员很专业，老人在这里生活得很开心。"
+          </p>
+          <div class="testimonial-author">
+            <span class="author-avatar">👵</span>
+            <div>
+              <span class="author-name">王阿姨</span>
+              <span class="author-location">宿州 · 68岁</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"康复理疗效果很好，父亲的身体状况明显改善，感谢中州养老的悉心照顾。"</p>
+          <div class="testimonial-author">
+            <span class="author-avatar">👴</span>
+            <div>
+              <span class="author-name">李先生</span>
+              <span class="author-location">宿州 · 72岁</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"营养膳食搭配合理，味道也很好，老人吃得很满意。"</p>
+          <div class="testimonial-author">
+            <span class="author-avatar">👵</span>
+            <div>
+              <span class="author-name">张奶奶</span>
+              <span class="author-location">宿州 · 75岁</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <h2>服务优势</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">⏰</span>
+          <h3>24小时服务</h3>
+          <p>全天候服务保障，随时响应您的需求</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">👩⚕️</span>
+          <h3>专业团队</h3>
+          <p>持证上岗，经验丰富的护理团队</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💰</span>
+          <h3>透明收费</h3>
+          <p>价格公开透明，无隐藏消费</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🏠</span>
+          <h3>上门服务</h3>
+          <p>专业服务送到家，省心省力</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📊</span>
+          <h3>健康档案</h3>
+          <p>建立专属健康档案，跟踪健康状况</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">❤️</span>
+          <h3>贴心关怀</h3>
+          <p>用心呵护每一位老人的身心健康</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2>联系我们</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>📞</span>
+          <p>服务热线：19165416759</p>
+        </div>
+        <div class="contact-item">
+          <span>📍</span>
+          <p>地址：宿州市埇桥区宿州学院宿舍区7422</p>
+        </div>
+        <div class="contact-item">
+          <span>📧</span>
+          <p>邮箱：2150267868@qq.com</p>
+        </div>
+      </div>
+      <div class="contact-container">
+        <div class="contact-form">
+          <h3>在线咨询</h3>
+          <form id="contactForm">
+            <input type="text" placeholder="您的姓名" id="contactName">
+            <input type="tel" placeholder="联系电话" id="contactPhone">
+            <textarea placeholder="您的问题或需求..." id="contactMessage"></textarea>
+            <button type="submit" class="btn-primary">提交咨询</button>
+          </form>
+          <p class="modal-message" id="contactMessageResult"></p>
+        </div>
+        <div class="consultation-history">
+          <h3>我的咨询记录</h3>
+          <div id="consultationList" class="consultation-list">
+            <div class="empty-state">
+              <span>📝</span>
+              <p>暂无咨询记录</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>中州养老</h3>
+        <p>关爱老人，温暖相伴</p>
+        <p>专业的养老服务机构</p>
+      </div>
+      <div class="footer-section">
+        <h4>服务项目</h4>
+        <ul>
+          <li><a href="#services">居家护理</a></li>
+          <li><a href="#services">康复理疗</a></li>
+          <li><a href="#services">营养膳食</a></li>
+          <li><a href="#services">健康体检</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="#about">机构介绍</a></li>
+          <li><a href="#news">新闻动态</a></li>
+          <li><a href="#testimonials">用户评价</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>联系方式</h4>
+        <p>📞 19165416759</p>
+        <p>📧 2150267868@qq.com</p>
+        <p>📍 宿州市埇桥区宿州学院宿舍区7422</p>
+      </div>
+      <div class="footer-section">
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#health">健康资讯</a></li>
+          <li><a href="#activities">活动中心</a></li>
+          <li><a href="#team">护理团队</a></li>
+          <li><a href="admin.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 中州养老. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="ai-chat-container" id="aiChatContainer">
+    <div class="chat-header">
+      <span>🤖</span>
+      <span>智能助手</span>
+      <button class="clear-btn" id="clearChat" title="清除对话">🗑️</button>
+      <button class="close-btn" id="closeChat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">
+        <span class="avatar">🤖</span>
+        <div class="message-content">
+          <p>您好！我是中州养老智能助手，请问有什么可以帮助您的？</p>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="输入您的问题...">
+      <button id="sendBtn">发送</button>
+    </div>
+  </div>
+
+  <button class="ai-toggle-btn" id="aiToggleBtn">🤖</button>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <h3>用户登录</h3>
+      <form id="loginForm">
+        <input type="text" placeholder="用户名" id="loginUsername" required>
+        <input type="password" placeholder="密码" id="loginPassword" required>
+        <button type="submit">登录</button>
+      </form>
+      <p class="modal-message" id="loginMessage"></p>
+      <button class="close-modal" id="closeLoginModal">关闭</button>
+    </div>
+  </div>
+
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <h3>用户注册</h3>
+      <form id="registerForm">
+        <input type="text" placeholder="用户名" id="registerUsername" required>
+        <input type="password" placeholder="密码" id="registerPassword" required>
+        <input type="tel" placeholder="联系电话" id="registerPhone" required>
+        <input type="number" placeholder="年龄" id="registerAge">
+        <input type="text" placeholder="地址" id="registerAddress">
+        <select id="registerCareLevel">
+          <option value="初级护理">初级护理</option>
+          <option value="中级护理">中级护理</option>
+          <option value="高级护理">高级护理</option>
+        </select>
+        <button type="submit">注册</button>
+      </form>
+      <p class="modal-message" id="registerMessage"></p>
+      <button class="close-modal" id="closeRegisterModal">关闭</button>
+    </div>
+  </div>
+
+  <div class="modal" id="userCenterModal">
+    <div class="modal-content user-center">
+      <div class="user-center-header">
+        <h3>个人中心</h3>
+        <button class="close-modal" id="closeUserCenterModal">关闭</button>
+      </div>
+      <div class="user-center-tabs">
+        <button class="tab-btn active" data-tab="profile">个人信息</button>
+        <button class="tab-btn" data-tab="orders">我的预约</button>
+        <button class="tab-btn" data-tab="favorites">我的收藏</button>
+      </div>
+      <div class="tab-content" id="profileTab">
+        <div class="profile-info">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-details">
+            <p><strong>用户名：</strong><span id="profileUsername">-</span></p>
+            <p><strong>年龄：</strong><span id="profileAge">-</span></p>
+            <p><strong>电话：</strong><span id="profilePhone">-</span></p>
+            <p><strong>地址：</strong><span id="profileAddress">-</span></p>
+            <p><strong>护理等级：</strong><span id="profileCareLevel">-</span></p>
+          </div>
+        </div>
+        <button class="btn-secondary" id="editProfileBtn">编辑资料</button>
+      </div>
+      <div class="tab-content" id="ordersTab" style="display:none;">
+        <div class="orders-list" id="ordersList"></div>
+      </div>
+      <div class="tab-content" id="favoritesTab" style="display:none;">
+        <div class="favorites-list" id="favoritesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="editProfileModal">
+    <div class="modal-content">
+      <h3>编辑资料</h3>
+      <form id="editProfileForm">
+        <input type="text" placeholder="用户名" id="editUsername">
+        <input type="number" placeholder="年龄" id="editAge">
+        <input type="tel" placeholder="联系电话" id="editPhone">
+        <input type="text" placeholder="地址" id="editAddress">
+        <select id="editCareLevel">
+          <option value="初级护理">初级护理</option>
+          <option value="中级护理">中级护理</option>
+          <option value="高级护理">高级护理</option>
+        </select>
+        <button type="submit">保存</button>
+      </form>
+      <p class="modal-message" id="editProfileMessage"></p>
+      <button class="close-modal" id="closeEditProfileModal">取消</button>
+    </div>
+  </div>
+
+  <div class="modal" id="serviceDetailModal">
+    <div class="modal-content service-detail">
+      <div class="service-detail-header">
+        <h3 id="detailServiceName">服务名称</h3>
+        <button class="close-modal" id="closeServiceDetailModal">关闭</button>
+      </div>
+      <div class="service-detail-content">
+        <div class="service-detail-main">
+          <div class="service-icon-large" id="detailServiceIcon">🏠</div>
+          <div class="service-rating">
+            <span class="stars" id="detailStars">★★★★★</span>
+            <span id="detailRating">0.0</span>
+            <span id="detailReviewCount">(0条评价)</span>
+          </div>
+          <p class="service-price" id="detailPrice">¥0/次</p>
+          <p class="service-description" id="detailDescription">服务描述</p>
+          <div class="service-features" id="detailFeatures"></div>
+        </div>
+        <div class="service-reviews">
+          <h4>用户评价</h4>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+      <div class="service-detail-actions">
+        <button class="btn-secondary" id="favoriteBtn">♡ 收藏</button>
+        <button class="btn-primary" id="bookNowBtn">立即预约</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <h3>预约服务</h3>
+      <div class="booking-service-info">
+        <p><strong>服务：</strong><span id="bookingServiceName">-</span></p>
+        <p><strong>价格：</strong><span id="bookingServicePrice">-</span></p>
+      </div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label>选择日期</label>
+          <input type="date" id="bookingDate" required>
+        </div>
+        <div class="form-group">
+          <label>选择时间</label>
+          <select id="bookingTime" required>
+            <option value="09:00-12:00">上午 (09:00-12:00)</option>
+            <option value="14:00-17:00">下午 (14:00-17:00)</option>
+            <option value="19:00-21:00">晚上 (19:00-21:00)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">确认预约</button>
+      </form>
+      <p class="modal-message" id="bookingMessage"></p>
+      <button class="close-modal" id="closeBookingModal">取消</button>
+    </div>
+  </div>
+
+  <div class="modal" id="reviewModal">
+    <div class="modal-content">
+      <h3>评价服务</h3>
+      <div class="review-service-info">
+        <p><strong>服务：</strong><span id="reviewServiceName">-</span></p>
+      </div>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label>评分</label>
+          <div class="star-rating">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+          </div>
+          <input type="hidden" id="reviewRating" value="5">
+        </div>
+        <div class="form-group">
+          <label>评论（可选）</label>
+          <textarea id="reviewComment" placeholder="分享您的使用体验..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">提交评价</button>
+      </form>
+      <p class="modal-message" id="reviewMessage"></p>
+      <button class="close-modal" id="closeReviewModal">取消</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

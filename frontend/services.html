@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中州养老 - 服务项目</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span>🏠</span>
+      <h1>中州养老</h1>
+    </div>
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="services.html" class="active">服务项目</a>
+      <a href="health.html">健康资讯</a>
+      <a href="activities.html">活动中心</a>
+      <a href="team.html">护理团队</a>
+      <a href="about.html">关于我们</a>
+      <a href="contact.html">联系我们</a>
+    </nav>
+    <div class="auth-buttons" id="authButtons">
+      <button id="loginBtn">登录</button>
+      <button id="registerBtn">注册</button>
+    </div>
+    <div class="user-info" id="userInfo" style="display:none;">
+      <span id="welcomeText">欢迎，<span id="usernameDisplay"></span></span>
+      <button id="userCenterBtn">个人中心</button>
+      <button id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="services" class="services-section">
+      <h2>服务项目</h2>
+      <p class="section-subtitle">我们提供全方位的养老服务，满足您的各种需求</p>
+      
+      <div class="categories">
+        <button class="category-btn active" data-category="all">全部服务</button>
+        <button class="category-btn" data-category="护理服务">护理服务</button>
+        <button class="category-btn" data-category="医疗服务">医疗服务</button>
+        <button class="category-btn" data-category="生活服务">生活服务</button>
+        <button class="category-btn" data-category="心理服务">心理服务</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <p style="text-align: center; color: #999; padding: 40px;">加载中...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>中州养老</h3>
+        <p>关爱老人，温暖相伴</p>
+        <p>专业的养老服务机构</p>
+      </div>
+      <div class="footer-section">
+        <h4>服务项目</h4>
+        <ul>
+          <li><a href="services.html">居家护理</a></li>
+          <li><a href="services.html">康复理疗</a></li>
+          <li><a href="services.html">营养膳食</a></li>
+          <li><a href="services.html">健康体检</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>关于我们</h4>
+        <ul>
+          <li><a href="about.html">机构介绍</a></li>
+          <li><a href="news.html">新闻动态</a></li>
+          <li><a href="testimonials.html">用户评价</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>联系方式</h4>
+        <p>📞 19165416759</p>
+        <p>📧 2150267868@qq.com</p>
+        <p>📍 宿州市埇桥区宿州学院宿舍区7422</p>
+      </div>
+      <div class="footer-section">
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="health.html">健康资讯</a></li>
+          <li><a href="activities.html">活动中心</a></li>
+          <li><a href="team.html">护理团队</a></li>
+          <li><a href="admin.html">管理后台</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 中州养老. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 服务详情弹窗 -->
+  <div class="modal" id="serviceDetailModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="serviceDetailTitle">服务详情</h3>
+        <button class="modal-close" id="closeServiceDetail">✕</button>
+      </div>
+      <div class="modal-body" id="serviceDetailBody">
+        <div class="service-detail">
+          <div class="service-detail-image" id="serviceDetailImage">🏠</div>
+          <div class="service-detail-info">
+            <h4 id="serviceDetailName"></h4>
+            <p class="service-detail-price" id="serviceDetailPrice"></p>
+            <p class="service-detail-category" id="serviceDetailCategory"></p>
+            <p class="service-detail-desc" id="serviceDetailDesc"></p>
+            <div class="service-features" id="serviceFeatures"></div>
+          </div>
+        </div>
+        <div class="booking-section">
+          <h4>预约服务</h4>
+          <div class="booking-form">
+            <input type="date" id="bookingDate" required>
+            <select id="bookingTime">
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+            </select>
+            <button class="btn-primary" id="confirmBooking">确认预约</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 登录弹窗 -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>用户登录</h3>
+        <button class="modal-close" id="closeLogin">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <input type="text" placeholder="用户名" id="loginUsername" required>
+          <input type="password" placeholder="密码" id="loginPassword" required>
+          <button type="submit" class="btn-primary">登录</button>
+        </form>
+        <p class="modal-message" id="loginMessage"></p>
+        <p>还没有账号？<a href="#" id="goToRegister">立即注册</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 注册弹窗 -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>用户注册</h3>
+        <button class="modal-close" id="closeRegister">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm">
+          <input type="text" placeholder="用户名" id="registerUsername" required>
+          <input type="tel" placeholder="联系电话" id="registerPhone" required>
+          <input type="password" placeholder="密码" id="registerPassword" required>
+          <input type="number" placeholder="年龄" id="registerAge">
+          <input type="text" placeholder="地址" id="registerAddress">
+          <select id="registerCareLevel">
+            <option value="初级护理">初级护理</option>
+            <option value="中级护理">中级护理</option>
+            <option value="高级护理">高级护理</option>
+            <option value="特级护理">特级护理</option>
+          </select>
+          <button type="submit" class="btn-primary">注册</button>
+        </form>
+        <p class="modal-message" id="registerMessage"></p>
+        <p>已有账号？<a href="#" id="goToLogin">立即登录</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 个人中心弹窗 -->
+  <div class="modal" id="userCenterModal">
+    <div class="modal-content user-center-modal">
+      <div class="modal-header">
+        <h3>个人中心</h3>
+        <button class="modal-close" id="closeUserCenter">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="user-tabs">
+          <button class="user-tab active" data-tab="profile">个人信息</button>
+          <button class="user-tab" data-tab="orders">我的订单</button>
+          <button class="user-tab" data-tab="favorites">我的收藏</button>
+          <button class="user-tab" data-tab="reviews">我的评价</button>
+        </div>
+        <div class="user-content" id="userContent">
+          <div class="user-profile" id="userProfile">
+            <div class="profile-avatar">👤</div>
+            <h4 id="profileUsername"></h4>
+            <p>电话：<span id="profilePhone"></span></p>
+            <p>年龄：<span id="profileAge"></span></p>
+            <p>地址：<span id="profileAddress"></span></p>
+            <p>护理等级：<span id="profileCareLevel"></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI助手 -->
+  <button class="ai-chat-toggle" id="aiChatToggle">🤖</button>
+  <div class="ai-chat-container" id="aiChatContainer">
+    <div class="chat-header">
+      <span>🤖</span>
+      <span>智能助手</span>
+      <button class="clear-btn" id="clearChat" title="清除对话">🗑️</button>
+      <button class="close-btn" id="closeChat">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot-message">
+        <span class="avatar">🤖</span>
+        <div class="message-content">
+          <p>您好！我是中州养老智能助手，请问有什么可以帮助您的？</p>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="输入您的问题...">
+      <button id="sendChat">发送</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
